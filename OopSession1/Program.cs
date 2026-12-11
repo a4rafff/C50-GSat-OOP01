@@ -18,6 +18,24 @@
             */
 
             #endregion
+
+            #region Q2
+
+
+            /*
+             a) a) Identify at least three problems with this design from an encapsulation perspective.
+              
+             1- Public fields: any part of the program can directly access and modify the fields,
+             2- No data validation
+             3- can change name of fields and this will break the code that uses those fields
+             
+            b) b) How can private fields and public properties improve this design?
+
+            priavte filed s can be used to encapsulate the data and prevent direct access from outside the class. Public properties can be used to provide controlled access to the private fields, allowing for data validation and ensuring that the internal state of the object remains consistent. This improves encapsulation by hiding the implementation details and providing a clear interface for interacting with the object.
+
+             */
+
+            #endregion
         }
     }
     
