@@ -72,69 +72,81 @@ namespace OopSession1
 
 
             // a. Create a DeliveryCenter
-            DeliveryCenter deliveryCenter = new DeliveryCenter();
+            //DeliveryCenter deliveryCenter = new DeliveryCenter();
 
-            // b. Read data for three shipments from the user
-            for (int i = 0; i < 3; i++)
-            {
-                Console.WriteLine($"Enter Shipment {i + 1} Details:");
+            //// b. Read data for three shipments from the user
+            //for (int i = 0; i < 3; i++)
+            //{
+            //    Console.WriteLine($"Enter Shipment {i + 1} Details:");
 
-                Console.Write("Tracking Code: ");
-                string trackingCode = Console.ReadLine();
+            //    Console.Write("Tracking Code: ");
+            //    string trackingCode = Console.ReadLine();
 
-                Console.Write("Description: ");
-                string description = Console.ReadLine();
+            //    Console.Write("Description: ");
+            //    string description = Console.ReadLine();
 
-                Console.Write("Weight: ");
-                double weight = Convert.ToDouble(Console.ReadLine());
+            //    Console.Write("Weight: ");
+            //    double weight = Convert.ToDouble(Console.ReadLine());
 
-                Console.Write("Delivery Fee: ");
-                decimal deliveryFee = Convert.ToDecimal(Console.ReadLine());
+            //    Console.Write("Delivery Fee: ");
+            //    decimal deliveryFee = Convert.ToDecimal(Console.ReadLine());
 
-                Console.Write("Buliding Number: ");
-                int number = Convert.ToInt32(Console.ReadLine());
+            //    Console.Write("Buliding Number: ");
+            //    int number = Convert.ToInt32(Console.ReadLine());
 
-                Console.Write("Street: ");
-                string street = Console.ReadLine();
+            //    Console.Write("Street: ");
+            //    string street = Console.ReadLine();
 
-                Console.Write("City: ");
-                string city = Console.ReadLine();
+            //    Console.Write("City: ");
+            //    string city = Console.ReadLine();
 
-                DeliveryAddress address = new DeliveryAddress(number, street, city);
+            //    DeliveryAddress address = new DeliveryAddress(number, street, city);
 
-                Shipment shipment = new Shipment(
-                    trackingCode,
-                    description,
-                    weight,
-                    deliveryFee,
-                    address
-                );
+            //    Shipment shipment = new Shipment(
+            //        trackingCode,
+            //        description,
+            //        weight,
+            //        deliveryFee,
+            //        address
+            //    );
 
-                bool result = deliveryCenter.AddShipment(shipment);
-
-                
-            }
-
-            for (int i = 0; i < 3; i++)
-            {
-                deliveryCenter[i].PrintShipment();
-
-                Console.WriteLine("----------------------");
-            }
-
-            Console.Write("Enter Tracking Code: ");
-            string tracingCode = Console.ReadLine();
-
-            Shipment shipment1 = deliveryCenter[tracingCode];
+            //    bool result = deliveryCenter.AddShipment(shipment);
 
 
-            
+            //}
+
+            //for (int i = 0; i < 3; i++)
+            //{
+            //    deliveryCenter[i].PrintShipment();
+
+            //    Console.WriteLine("----------------------");
+            //}
+
+            //Console.Write("Enter Tracking Code: ");
+            //string tracingCode = Console.ReadLine();
+
+            //Shipment shipment1 = deliveryCenter[tracingCode];
 
 
-           
+            #region Demonstrate the DeliveryAddress struct copy behavior
+
+            // h) Demonstrate the DeliveryAddress struct copy behavior
+
+            DeliveryAddress deliveryAddress1 = new DeliveryAddress(2, "elhlaly", "Assuit");
+
+            DeliveryAddress deliveryAddress2 = deliveryAddress1;
+
+            deliveryAddress2 = new DeliveryAddress(20, "Nile Street", "Giza");
+
+            DeliveryAddress.GetFullAddress(deliveryAddress1);
+            DeliveryAddress.GetFullAddress(deliveryAddress2);
+
+            #endregion
+
+
 
             #endregion
         }
-}
+    }
     
 }
