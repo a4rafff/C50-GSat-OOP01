@@ -56,17 +56,85 @@ namespace OopSession1
 
 
 
-            DeliveryAddress address1 = new DeliveryAddress(123, "Elhlaly", "Egypt");
+            //DeliveryAddress address1 = new DeliveryAddress(123, "Elhlaly", "Egypt");
 
-            DeliveryAddress address2 = address1;
+            //DeliveryAddress address2 = address1;
 
-            DeliveryAddress.GetFullAddress(address1);
-            DeliveryAddress.GetFullAddress(address2);
+            //DeliveryAddress.GetFullAddress(address1);
+            //DeliveryAddress.GetFullAddress(address2);
 
 
 
             #endregion
+
+            #region q2 part 2 
+            //2.Ceate a Shipment struct and full example
+
+
+            // a. Create a DeliveryCenter
+            DeliveryCenter deliveryCenter = new DeliveryCenter();
+
+            // b. Read data for three shipments from the user
+            for (int i = 0; i < 3; i++)
+            {
+                Console.WriteLine($"Enter Shipment {i + 1} Details:");
+
+                Console.Write("Tracking Code: ");
+                string trackingCode = Console.ReadLine();
+
+                Console.Write("Description: ");
+                string description = Console.ReadLine();
+
+                Console.Write("Weight: ");
+                double weight = Convert.ToDouble(Console.ReadLine());
+
+                Console.Write("Delivery Fee: ");
+                decimal deliveryFee = Convert.ToDecimal(Console.ReadLine());
+
+                Console.Write("Buliding Number: ");
+                int number = Convert.ToInt32(Console.ReadLine());
+
+                Console.Write("Street: ");
+                string street = Console.ReadLine();
+
+                Console.Write("City: ");
+                string city = Console.ReadLine();
+
+                DeliveryAddress address = new DeliveryAddress(number, street, city);
+
+                Shipment shipment = new Shipment(
+                    trackingCode,
+                    description,
+                    weight,
+                    deliveryFee,
+                    address
+                );
+
+                bool result = deliveryCenter.AddShipment(shipment);
+
+                
+            }
+
+            for (int i = 0; i < 3; i++)
+            {
+                deliveryCenter[i].PrintShipment();
+
+                Console.WriteLine("----------------------");
+            }
+
+            Console.Write("Enter Tracking Code: ");
+            string tracingCode = Console.ReadLine();
+
+            Shipment shipment1 = deliveryCenter[tracingCode];
+
+
+            
+
+
+           
+
+            #endregion
         }
-    }
+}
     
 }

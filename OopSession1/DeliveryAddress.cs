@@ -20,7 +20,7 @@ internal struct DeliveryAddress
 
     public static void GetFullAddress(DeliveryAddress address)
     {
-        Console.WriteLine($"{address.number} {address.street}, {address.city}");
+        Console.WriteLine($"buliding Number :{address.number} street : {address.street}, city: {address.city}");
     }
 
 }
