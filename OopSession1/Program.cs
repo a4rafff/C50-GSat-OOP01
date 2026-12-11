@@ -1,4 +1,9 @@
-﻿namespace OopSession1
+﻿using Microsoft.VisualBasic;
+using System.Diagnostics;
+using static System.Net.Mime.MediaTypeNames;
+using static System.Runtime.InteropServices.JavaScript.JSType;
+
+namespace OopSession1
 {
     class Program
     {
@@ -34,6 +39,31 @@
             priavte filed s can be used to encapsulate the data and prevent direct access from outside the class. Public properties can be used to provide controlled access to the private fields, allowing for data validation and ensuring that the internal state of the object remains consistent. This improves encapsulation by hiding the implementation details and providing a clear interface for interacting with the object.
 
              */
+
+            #endregion
+
+            #region Q2
+            //part 2
+
+            /* Smart Delivery Management System
+            User Story: You are building a simple Smart Delivery Management System for a delivery company.The system
+            man - ages shipment data, delivery addresses, prices, and shipment searching.Build it as a Console Application that
+            reads data from the user and prints shipment information.
+            */
+
+
+            // 1. Create a DeliveryAddress struct with:
+
+
+
+            DeliveryAddress address1 = new DeliveryAddress(123, "Elhlaly", "Egypt");
+
+            DeliveryAddress address2 = address1;
+
+            DeliveryAddress.GetFullAddress(address1);
+            DeliveryAddress.GetFullAddress(address2);
+
+
 
             #endregion
         }
